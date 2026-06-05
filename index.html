@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso privado</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at center, #FFF59D 0%, #F8BBD0 70%);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        #pantallaLogin {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 700px;
+            animation: aparecer 1s ease-out;
+            z-index: 2;
+        }
+
+        #pantallaLogin h2 {
+            font-size: 1.6rem;
+            color: #C2185B;
+            margin-bottom: 20px;
+        }
+
+        #pantallaLogin input {
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 1rem;
+            margin: 15px 0;
+            width: 220px;
+            outline: none;
+            background: rgba(255,255,255,0.6);
+        }
+
+        #pantallaLogin button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(45deg, #E91E63, #FF4081);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        #pantallaLogin button:hover {
+            transform: translateY(-3px);
+        }
+
+        #error {
+            color: #C2185B;
+            margin-top: 15px;
+            font-weight: 600;
+            display: none;
+        }
+
+        #contenidoReal {
+            display: none;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 700px;
+            animation: aparecer 1s ease-out;
+            z-index: 1;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: #C2185B;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .botones {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-si {
+            background: linear-gradient(45deg, #E91E63, #FF4081);
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #9C27B0, #BA68C8);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .corazon {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(233, 30, 99, 0.3);
+            animation: flotar 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="pantallaLogin">
+    <h2>🔒 Solo para ti</h2>
+    <input type="password" id="inputClave" placeholder="Escribe la clave">
+    <br>
+    <button onclick="verificarClave()">Entrar</button>
+    <p id="error">Clave incorrecta 💔</p>
+</div>
+
+<div id="contenidoReal">
+    <div class="card">
+        <h1>
+            Hay algo que quiero decirte desde hace mucho tiempo, pero aún no encuentro
+            las palabras perfectas para expresarlo. Por eso decidí crear esta pequeña
+            aventura, para que al final de ella puedas descubrir todo lo que llevo
+            tiempo queriéndote decir.
+            <br><br>
+            ¿Estás lista para el último paso?
+        </h1>
+
+        <div class="botones">
+            <a href="https://open.spotify.com/playlist/4nlLxMaoq90vIWW40IkJLs?si=h9aNSTWHTV-ZDuXYkJo6zg&pi=T40Dee0uQvWkt"
+               class="btn btn-si">
+                Sí
+            </a>
+
+            <button class="btn btn-no" id="btnNo">
+                No
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+const CLAVE_CORRECTA = "160611";
+
+function verificarClave() {
+    const claveIngresada = document.getElementById('inputClave').value;
+    const error = document.getElementById('error');
+
+    if (claveIngresada === CLAVE_CORRECTA) {
+        document.getElementById('pantallaLogin').style.display = 'none';
+        document.getElementById('contenidoReal').style.display = 'flex';
+        iniciarCorazones();
+        activarBotonEscapista();
+    } else {
+        error.style.display = 'block';
+        document.getElementById('inputClave').value = '';
+    }
+}
+
+document.getElementById('inputClave').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') verificarClave();
+});
+
+function iniciarCorazones() {
+    function crearCorazon() {
+        const corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "❤";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 7000);
+    }
+
+    setInterval(crearCorazon, 500);
+}
+
+function activarBotonEscapista() {
+    const btnNo = document.getElementById("btnNo");
+
+    const mensajes = [
+        "No",
+        "¿Segura?",
+        "Piénsalo 😏",
+        "Vamos 😅",
+        "Di que sí ❤️",
+        "Ya casi 😍",
+        "Imposible 😂"
+    ];
+
+    let intentos = 0;
+
+    function moverBoton() {
+        intentos++;
+
+        if (intentos < mensajes.length) {
+            btnNo.textContent = mensajes[intentos];
+        }
+
+        const maxX = window.innerWidth - btnNo.offsetWidth - 20;
+        const maxY = window.innerHeight - btnNo.offsetHeight - 20;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        btnNo.style.position = "fixed";
+        btnNo.style.left = x + "px";
+        btnNo.style.top = y + "px";
+    }
+
+    btnNo.addEventListener("mouseenter", moverBoton);
+
+    btnNo.addEventListener("touchstart", function(e) {
+        e.preventDefault();
+        moverBoton();
+    });
+}
+</script>
+
+</body>
+</html>
+```
